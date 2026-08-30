@@ -1,0 +1,8 @@
+node_modules/
+.env
+outbox/
+ai-version/
+.scratch/
+.DS_Store
+npm-debug.log*
+coverage/

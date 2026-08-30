@@ -1,0 +1,22 @@
+{
+  "name": "flyrank-a7-background-job",
+  "version": "1.0.0",
+  "description": "FlyRank A7 — Your first background job (JS lane: Express + Inngest). Slow report work happens in background, instant 202 + polling, retries, cron heartbeat.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "inngest": "^3.31.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2"
+  }
+}
