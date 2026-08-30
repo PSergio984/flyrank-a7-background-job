@@ -35,6 +35,22 @@ export const makeReport = inngest.createFunction(
   }
 );
 
+export const heartbeat = inngest.createFunction(
+  { id: "heartbeat" },
+  { cron: "* * * * *" },
+  async ({ step }) => {
+    await step.run("count-reports", async () => {
+      const all = [...reports.values()];
+      const pending = all.filter((r) => r.status === "pending").length;
+      const done = all.filter((r) => r.status === "done").length;
+      const failed = all.filter((r) => r.status === "failed").length;
+      const line = `heartbeat: pending=${pending} done=${done} failed=${failed}`;
+      console.log(line);
+      return { pending, done, failed };
+    });
+  }
+);
+
 const app = express();
 app.use(express.json());
 
@@ -67,7 +83,7 @@ app.get("/reports/:id", (req, res) => {
   return res.json(r);
 });
 
-app.use("/api/inngest", serve({ client: inngest, functions: [sayHello, makeReport] }));
+app.use("/api/inngest", serve({ client: inngest, functions: [sayHello, makeReport, heartbeat] }));
 
 const PORT = process.env.PORT || 3000;
 if (process.env.NODE_ENV !== "test") {
