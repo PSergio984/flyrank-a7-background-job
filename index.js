@@ -24,6 +24,10 @@ export const makeReport = inngest.createFunction(
     await step.run("build-report", async () => {
       const { id, topic } = event.data;
       if (reports.get(id)?.status === "done") return { id, skipped: true };
+      if (topic === "fail") {
+        reports.set(id, { id, topic, status: "failed", error: "The report oven is broken!" });
+        throw new Error("The report oven is broken!");
+      }
       const result = `Report on ${topic} #${id.slice(0, 8)}: done.`;
       reports.set(id, { id, topic, status: "done", result });
       return { id, result };
